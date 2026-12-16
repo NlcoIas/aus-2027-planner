@@ -369,7 +369,7 @@
               <div style="color:#92400E;font-size:12px;margin-bottom:8px"><strong>Watch-out:</strong> ${esc(st.caveat)}</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <a href="${esc(st.url)}" target="_blank" style="background:#176B57;color:#fff;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none">Open Listing ↗</a>
-                <a href="${gmapsUrl(st.lat, st.lon, st.name, stop.city)}" target="_blank" style="border:1px solid #D5D0C7;color:#222;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none">Google Maps ↗</a>
+                <a href="${gmapsUrl(st.lat, st.lon, st.name, s.city)}" target="_blank" style="border:1px solid #D5D0C7;color:#222;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none">Google Maps ↗</a>
               </div></div>`);
           markerRegistry["short_" + idx] = { mk, lat: st.lat, lon: st.lon };
         });
@@ -389,7 +389,7 @@
                 <div style="color:#176B57;font-weight:700;font-size:11px">DAY ${dayObj.day_num} · STOP ${idx+1} · ${esc(step.time)} (${esc(step.slot)})</div>
                 <div style="font-weight:700;font-size:14.5px;margin:2px 0">${esc(step.title)}</div>
                 <div style="color:#555;margin-bottom:6px">${esc(step.why)}</div>
-                <div style="font-size:12px"><strong>${esc(step.cost_aud)}</strong> · <a href="${gmapsUrl(step.lat, step.lon, step.place || step.title, stop.city)}" target="_blank" style="font-weight:700">Google Maps ↗</a></div>
+                <div style="font-size:12px"><strong>${esc(step.cost_aud || '')}</strong> · <a href="${gmapsUrl(step.lat, step.lon, step.place || step.title, s.city)}" target="_blank" style="font-weight:700">Google Maps ↗</a></div>
               </div>`);
             markerRegistry["day_" + idx] = { mk, lat: step.lat, lon: step.lon };
           });
@@ -409,7 +409,7 @@
               <div style="color:#6D28D9;font-weight:700;font-size:11px">RANK #${m.rank} · ${esc(m.score)} · ${esc(m.category)}</div>
               <div style="font-weight:700;font-size:14.5px;margin:2px 0">${esc(m.name)}</div>
               <div style="color:#555;margin-bottom:6px">${esc(m.why)}</div>
-              <div style="font-size:12px">Best: ${esc(m.best_time)} · <strong>${esc(m.cost_aud)}</strong> · <a href="${gmapsUrl(m.lat, m.lon, m.name, stop.city)}" target="_blank" style="font-weight:700">Maps ↗</a></div>
+              <div style="font-size:12px">Best: ${esc(m.best_time)} · <strong>${esc(m.cost_aud)}</strong> · <a href="${gmapsUrl(m.lat, m.lon, m.name, s.city)}" target="_blank" style="font-weight:700">Maps ↗</a></div>
             </div>`);
           markerRegistry["sight_" + idx] = { mk, lat: m.lat, lon: m.lon };
         });
@@ -425,7 +425,7 @@
               <div style="color:#BE185D;font-weight:700;font-size:11px">${esc(f.kind)} · ${esc(f.price_tier)} · ${esc(f.area)}</div>
               <div style="font-weight:700;font-size:14.5px;margin:2px 0">${esc(f.name)}</div>
               <div style="color:#555;margin-bottom:6px">${esc(f.must_order)}</div>
-              <a href="${gmapsUrl(f.lat, f.lon, f.name, stop.city)}" target="_blank" style="font-weight:700;font-size:12px">Google Maps ↗</a>
+              <a href="${gmapsUrl(f.lat, f.lon, f.name, s.city)}" target="_blank" style="font-weight:700;font-size:12px">Google Maps ↗</a>
             </div>`);
           markerRegistry["food_" + idx] = { mk, lat: f.lat, lon: f.lon };
         });
@@ -443,7 +443,7 @@
               <div style="color:${col};font-weight:700;font-size:11px">${isDrone ? "LEGAL DRONE SPOT" : "PHOTO SPOT"} · ${esc(p.best_light)}</div>
               <div style="font-weight:700;font-size:14.5px;margin:2px 0">${esc(p.name)}</div>
               <div style="color:#555;margin-bottom:6px">${esc(p.gear_tip)}</div>
-              <a href="${gmapsUrl(p.lat, p.lon, p.name, stop.city)}" target="_blank" style="font-weight:700;font-size:12px">Google Maps ↗</a>
+              <a href="${gmapsUrl(p.lat, p.lon, p.name, s.city)}" target="_blank" style="font-weight:700;font-size:12px">Google Maps ↗</a>
             </div>`);
           markerRegistry["photo_" + idx] = { mk, lat: p.lat, lon: p.lon };
         });
@@ -578,7 +578,7 @@
             <div class="cta-row" onclick="event.stopPropagation()">
               <a class="btn-primary" href="${esc(st.url)}" target="_blank">Open Verified Listing ↗</a>
               <button class="btn-outline" onclick="flyToPin('short_${idx}', 15)">Pin on Map</button>
-              <a class="btn-outline" href="${gmapsUrl(st.lat, st.lon, st.name, stop.city)}" target="_blank">Google Maps ↗</a>
+              <a class="btn-outline" href="${gmapsUrl(st.lat, st.lon, st.name, s.city)}" target="_blank">Google Maps ↗</a>
             </div>
           </article>
         `).join("")}
